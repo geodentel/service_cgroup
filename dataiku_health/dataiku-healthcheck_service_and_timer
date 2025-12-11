@@ -1,0 +1,32 @@
+# SERVICE
+
+[Unit]
+Description=Dataiku health check
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/bin/bash /dataiku/app_scripts/dataiku_health/health/health.sh
+StandardOutput=journal
+StandardError=journal
+RemainAfterExit=no
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
+
+
+# TIMER
+
+[Unit]
+Description=Timer for Dataiku Health Check
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=60s
+Unit=dataiku-healthcheck.service
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
